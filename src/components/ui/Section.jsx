@@ -1,12 +1,21 @@
-export default function Section({ id, title, intro, alt = false, children }) {
+export default function Section({ id, title, intro, alt = false, pattern = false, children }) {
   const headingId = `${id}-heading`;
 
   return (
     <section
       id={id}
       aria-labelledby={headingId}
-      className={alt ? "bg-surface" : "bg-bg"}
+      className={`${alt ? "bg-surface" : "bg-bg"} ${
+        pattern ? "relative isolate overflow-hidden" : ""
+      }`}
     >
+      {pattern && (
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-[url('/backgr.svg')] opacity-70 dark:opacity-30 dark:invert"
+        />
+      )}
+
       <div className="container-x py-20 md:py-28">
         <div className="mb-14 text-center md:mb-20">
           <h2

@@ -1,7 +1,7 @@
 [
   {
-    "id": 4,
-    "order": 4,
+    "id": 1,
+    "order": 1,
     "slug": "my-portfolio",
     "title": "My Portfolio",
     "category": "Personal Website",
@@ -22,8 +22,8 @@
     "badge": "You're here"
   },
   {
-    "id": 3,
-    "order": 3,
+    "id": 2,
+    "order": 2,
     "slug": "heim",
     "title": "Heim",
     "category": "E-commerce Template",
@@ -47,8 +47,8 @@
     "buyUrl": "https://ilhambouktir.gumroad.com/l/heim"
   },
   {
-    "id": 2,
-    "order": 2,
+    "id": 3,
+    "order": 3,
     "slug": "truecuisine",
     "title": "TrueCuisine",
     "category": "Restaurant Website",
@@ -68,8 +68,8 @@
     "buyUrl": null
   },
   {
-    "id": 1,
-    "order": 1,
+    "id": 4,
+    "order": 4,
     "slug": "cotime",
     "title": "CoTime",
     "category": "Coffee Shop Website",

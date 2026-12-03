@@ -7,6 +7,8 @@ export default function Contact() {
     <Section
       id="contact"
       title="Contact" 
+      alt
+      pattern
       intro={
         <>
           Have a project in mind, or a frontend role to fill? Send me a message and I'll get back to you or you can email me directly on{" "}
@@ -17,9 +19,9 @@ export default function Contact() {
       }
     >
 
-    <div className="">
-      <ContactForm />
-    </div>
+      <div className="mx-auto max-w-2xl">
+        <ContactForm />
+      </div>
 
     </Section>
   );

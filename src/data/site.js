@@ -8,10 +8,7 @@ export const site = {
   replyTime: "I usually reply within 24 hours.",
 
   hero: {
-    title: "I build fast, accessible React interfaces that people can actually use.",
-    subtitle:
-      "Frontend developer for small businesses, startups and teams: clean code, readable documentation, and no barriers for your visitors.",
-    stack: ["React", "Tailwind CSS", "Vite", "React Router", "Accessibility"],
+    title: "Building fast, accessible React websites for small businesses and startups, with clean code and no barriers for your visitors.",
   },
 
   socials: [
@@ -57,9 +54,6 @@ export const site = {
       text: "Your Figma designs turned into clean, reusable components with documentation people will actually read.",
     },
   ],
-
-  contactIntro:
-    "Have a project in mind, or a frontend role to fill? Send me a message and I'll get back to you.",
 
   footerText:
     "Frontend developer building fast, accessible and maintainable React interfaces.",

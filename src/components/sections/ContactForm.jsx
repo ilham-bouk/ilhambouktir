@@ -82,7 +82,7 @@ export default function ContactForm() {
     <form
       onSubmit={handleSubmit}
       onChange={handleChange}
-      className="rounded-xl border border-border bg-surface p-6 shadow-sm sm:p-8"
+      className="rounded-xl border border-border bg-bg p-6 shadow-sm sm:p-8"
     >
       {/* Honeypot */}
       <input

@@ -26,20 +26,16 @@ export default function Hero() {
           </p>
         )}
 
-        <h1 id="hero-title" className="flex max-w-4xl flex-col items-center">
-          <span className="mb-3 text-lg font-bold uppercase tracking-[0.2em] sm:text-xl">
+        <h1 id="hero-title" className="flex max-w-5xl flex-col items-center">
+          <span className="text-4xl font-extrabold uppercase leading-tight tracking-wide sm:text-5xl lg:text-7xl">
             Hi, I&rsquo;m{" "}
             <span className="text-aurora animate-aurora">{site.name}</span>
             <span className="sr-only">.</span>
           </span>
-          <span className="text-balance text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
+          <span className="mt-6 max-w-3xl text-balance text-xl font-medium leading-snug sm:text-2xl lg:text-3xl">
             {site.hero.title}
           </span>
         </h1>
-
-        <p className="mt-6 max-w-2xl text-lg text-muted sm:text-xl">
-          {site.hero.subtitle}
-        </p>
 
         <div className="mt-10 flex flex-wrap justify-center gap-4">
           <Button to="#projects">
@@ -50,15 +46,6 @@ export default function Hero() {
             Let&rsquo;s talk
           </Button>
         </div>
-
-        <ul
-          aria-label="Core skills"
-          className="mt-14 flex flex-wrap justify-center gap-x-6 gap-y-1 text-sm font-semibold uppercase tracking-wider text-muted"
-        >
-          {site.hero.stack.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
       </div>
 
       <div className="absolute left-5 top-1/2 hidden -translate-y-1/2 xl:block">

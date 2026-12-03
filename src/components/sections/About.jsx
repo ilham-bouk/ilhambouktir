@@ -2,14 +2,13 @@ import { Link } from "react-router";
 import { ArrowRight } from "lucide-react";
 import { site } from "../../data/site.js";
 import { projects } from "../../lib/projects.js";
-import blogs from "../../data/blogs.json";
 import Section from "../ui/Section.jsx";
 import Skills from "./Skills.jsx";
 
 const stats = [
-  { value: projects.length, label: "Projects built" },
+  { value: projects.length, label: "Real projects built" },
   { value: projects.filter((p) => p.liveUrl).length, label: "Live demos" },
-  { value: blogs.length, label: "Articles on DEV" },
+  { value: "7", label: "Articles on DEV" },
 ];
 
 export default function About() {
