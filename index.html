@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ilham Bouktir | Frontend Developer</title>
+    <meta
+      name="description"
+      content="Frontend developer building fast, accessible and maintainable React interfaces for small businesses and startups."
+    />
+    <meta name="author" content="Ilham Bouktir" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" type="image/png" href="/icon_logo.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Ilham Bouktir | Frontend Developer" />
+    <meta
+      property="og:description"
+      content="Fast, accessible, maintainable React interfaces."
+    />
+    <meta property="og:image" content="/og-preview.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("theme");
+          var dark =
+            saved === "dark" ||
+            (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches);
+          if (dark) document.documentElement.classList.add("dark");
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

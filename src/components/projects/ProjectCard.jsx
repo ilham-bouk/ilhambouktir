@@ -1,0 +1,58 @@
+import { Link } from "react-router";
+import { ArrowRight } from "lucide-react";
+import { getBadge } from "../../lib/projects.js";
+import BrowserFrame from "../ui/BrowserFrame.jsx";
+import TechList from "./TechList.jsx";
+import ProjectActions from "./ProjectActions.jsx";
+
+export default function ProjectCard({ project, reverse = false }) {
+  const badge = getBadge(project);
+  const titleId = `project-${project.slug}`;
+
+  return (
+    <article
+      aria-labelledby={titleId}
+      className="group relative grid items-center gap-8 lg:grid-cols-2 lg:gap-14"
+    >
+      <BrowserFrame
+        src={project.image}
+        alt={project.imageAlt}
+        className={`transition duration-300 group-hover:-translate-y-1 group-hover:shadow-2xl motion-reduce:group-hover:translate-y-0 ${
+          reverse ? "lg:order-last" : ""
+        }`}
+      />
+
+      <div>
+        <div className="mb-3 flex flex-wrap items-center gap-3">
+          <p className="text-sm font-bold uppercase tracking-widest text-link">
+            {project.category}
+          </p>
+          {badge && (
+            <span className="rounded-full bg-brand/10 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wide text-link">
+              {badge}
+            </span>
+          )}
+        </div>
+
+        <h3 id={titleId} className="text-3xl font-bold sm:text-4xl">
+          {project.title}
+        </h3>
+        <p className="mt-4 text-lg text-muted">{project.tagline}</p>
+
+        <TechList tech={project.tech} className="mt-6" />
+
+        <div className="mt-8 flex flex-wrap items-center gap-3">
+          <ProjectActions project={project} size="sm" />
+          <Link
+            to={`/projects/${project.slug}`}
+            className="inline-flex items-center gap-1.5 px-2 font-semibold text-link underline-offset-4 after:absolute after:inset-0 hover:underline"
+          >
+            View case study
+            <span className="sr-only"> of {project.title}</span>
+            <ArrowRight aria-hidden="true" size={18} />
+          </Link>
+        </div>
+      </div>
+    </article>
+  );
+}

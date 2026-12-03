@@ -1,0 +1,91 @@
+[
+  {
+    "id": 4,
+    "order": 4,
+    "slug": "my-portfolio",
+    "title": "My Portfolio",
+    "category": "Personal Website",
+    "tagline": "My own portfolio, rebuilt as a fast, accessible React app.",
+    "description": "I rebuilt my original HTML, CSS and JavaScript portfolio from the ground up with React 19 and Tailwind CSS v4. All content lives in data files, so adding a project or updating a skill takes minutes, and the interface stays fast, keyboard-friendly and comfortable in both light and dark mode.",
+    "highlights": [
+      "Persistent dark mode that respects the system preference",
+      "Scroll-spy navigation and a fully responsive layout",
+      "Data-driven sections: update content without touching components",
+      "Accessibility and performance checked with Lighthouse"
+    ],
+    "image": "/projects/my-portfolio.png",
+    "imageAlt": "Preview of Ilham Bouktir's portfolio website",
+    "tech": ["React", "Vite", "Tailwind CSS", "React Router", "Lucide"],
+    "liveUrl": null,
+    "repoUrl": "https://github.com/ilham-bouk/ilhambouktir",
+    "buyUrl": null,
+    "badge": "You're here"
+  },
+  {
+    "id": 3,
+    "order": 3,
+    "slug": "heim",
+    "title": "Heim",
+    "category": "E-commerce Template",
+    "tagline": "A clean, modern storefront template for furniture and home brands.",
+    "description": "Heim is a React 19 e-commerce frontend I designed and built as a premium template. It pairs a warm, editorial look with multi-page routing through React Router v7 and a well-organized codebase, so freelancers and small brands can start from a polished foundation instead of a blank screen.",
+    "highlights": [
+      "Multi-page storefront powered by React Router v7",
+      "Built with React 19, Vite and Tailwind CSS v4",
+      "Admin dashboard for managing the store",
+      "Clean component structure that is easy to customize",
+      "Available now on Gumroad"
+    ],
+    "challenge": "Build a full store without UI or state-management libraries, so every line stays understandable.",
+    "solution": "I designed the pages, checkout and admin dashboard from scratch with React 19, Tailwind CSS v4 and React Router v7.",
+    "result": "A complete 44-page store with member and guest checkout, ready for a real backend to be plugged in.",
+    "image": "/projects/heim.png",
+    "imageAlt": "Preview of the Heim furniture e-commerce template",
+    "tech": ["React", "Vite", "Tailwind CSS", "React Router", "Lucide"],
+    "liveUrl": "https://heim-store.netlify.app/",
+    "repoUrl": null,
+    "buyUrl": "https://ilhambouktir.gumroad.com/l/heim"
+  },
+  {
+    "id": 2,
+    "order": 2,
+    "slug": "truecuisine",
+    "title": "TrueCuisine",
+    "category": "Restaurant Website",
+    "tagline": "A mouth-watering restaurant website that turns browsers into diners.",
+    "description": "A concept website for an American restaurant, designed to make visitors hungry within seconds. A filterable menu helps guests find dishes fast, a mosaic gallery sets the mood, and a blurred sticky navbar with smooth scrolling keeps the experience polished from the first impression to the opening hours.",
+    "highlights": [
+      "Menu filtering across 9 categories, from breakfast to desserts",
+      "Mosaic gallery with hover captions",
+      "Fully responsive with a mobile menu",
+      "Newsletter signup and opening hours"
+    ],
+    "image": "/projects/truecuisine.png",
+    "imageAlt": "Preview of the TrueCuisine restaurant website",
+    "tech": ["React", "Vite", "Tailwind CSS", "Lucide"],
+    "liveUrl": "https://ilham-bouk.github.io/TrueCuisine/",
+    "repoUrl": "https://github.com/ilham-bouk/TrueCuisine",
+    "buyUrl": null
+  },
+  {
+    "id": 1,
+    "order": 1,
+    "slug": "cotime",
+    "title": "CoTime",
+    "category": "Coffee Shop Website",
+    "tagline": "A cozy coffee shop website that makes every visit feel worth the trip.",
+    "description": "A concept site for an artisan coffee shop that tells the brand's story as visitors scroll. Layered AOS animations, a priced product menu, popular categories and a testimonials slider build trust, while clear opening hours and a directions button make it easy to walk through the door.",
+    "highlights": [
+      "Scroll-triggered animations powered by AOS",
+      "Menu with 12 products and a Popular Categories showcase",
+      "Interactive testimonials slider",
+      "Contact section with address, hours and a directions button"
+    ],
+    "image": "/projects/cotime.png",
+    "imageAlt": "Preview of the CoTime coffee shop website",
+    "tech": ["React", "Vite", "Tailwind CSS", "AOS", "Lucide"],
+    "liveUrl": "https://ilham-bouk.github.io/cotime/",
+    "repoUrl": "https://github.com/ilham-bouk/cotime",
+    "buyUrl": null
+  }
+]

@@ -1,0 +1,180 @@
+import { useEffect, useRef } from "react";
+import { Link, useNavigationType, useParams } from "react-router";
+import { ArrowLeft, ArrowRight, Check } from "lucide-react";
+import { getBadge, projects } from "../lib/projects.js";
+import Seo from "../components/Seo.jsx";
+import BrowserFrame from "../components/ui/BrowserFrame.jsx";
+import Button from "../components/ui/Button.jsx";
+import TechList from "../components/projects/TechList.jsx";
+import ProjectActions from "../components/projects/ProjectActions.jsx";
+import NotFound from "./NotFound.jsx";
+
+const truncate = (text, max = 160) =>
+  text.length > max ? `${text.slice(0, max - 1).trimEnd()}…` : text;
+
+export default function ProjectDetail() {
+  const { slug } = useParams();
+  const navType = useNavigationType();
+  const headingRef = useRef(null);
+
+  const index = projects.findIndex((p) => p.slug === slug);
+  const project = projects[index];
+
+  useEffect(() => {
+    if (navType !== "POP") headingRef.current?.focus({ preventScroll: true });
+  }, [slug, navType]);
+
+  if (!project) return <NotFound />;
+
+  const next = projects[(index + 1) % projects.length];
+  const badge = getBadge(project);
+  const highlights = project.highlights ?? [];
+  const metaText = [project.tagline, project.description]
+    .filter(Boolean)
+    .join(" ");
+
+  const story = [
+    { title: "The challenge", text: project.challenge },
+    { title: "What I did", text: project.solution },
+    { title: "The result", text: project.result },
+  ].filter((s) => s.text);
+
+  return (
+    <article className="container-x py-12 md:py-16">
+      <Seo
+        title={`${project.title}: ${project.category}`}
+        description={truncate(metaText)}
+        image={project.image}
+      />
+
+      <Link
+        to={{ pathname: "/", hash: "#projects" }}
+        className="inline-flex items-center gap-1.5 font-semibold text-link underline-offset-4 hover:underline"
+      >
+        <ArrowLeft aria-hidden="true" size={18} />
+        All projects
+      </Link>
+
+      <header className="mx-auto mt-8 max-w-3xl text-center">
+        <div className="mb-3 flex flex-wrap items-center justify-center gap-3">
+          <p className="text-sm font-bold uppercase tracking-widest text-link">
+            {project.category}
+          </p>
+          {badge && (
+            <span className="rounded-full bg-brand/10 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wide text-link">
+              {badge}
+            </span>
+          )}
+        </div>
+        <h1
+          ref={headingRef}
+          tabIndex={-1}
+          className="text-4xl font-extrabold tracking-tight focus:outline-none sm:text-5xl"
+        >
+          {project.title}
+        </h1>
+        <p className="mt-5 text-xl text-muted">{project.tagline}</p>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <ProjectActions project={project} />
+        </div>
+      </header>
+
+      <BrowserFrame
+        src={project.image}
+        alt={project.imageAlt}
+        priority
+        className="mx-auto mt-12 max-w-5xl"
+      />
+
+      <div className="mx-auto mt-16 grid max-w-5xl gap-12 lg:grid-cols-5 lg:gap-16">
+        <div className="space-y-10 lg:col-span-3">
+          {project.description && (
+            <div>
+              <h2 className="mb-4 text-2xl font-bold">About this project</h2>
+              <p className="text-lg">{project.description}</p>
+            </div>
+          )}
+
+          {story.map(({ title, text }) => (
+            <div key={title}>
+              <h2 className="mb-4 text-2xl font-bold">{title}</h2>
+              <p className="text-lg">{text}</p>
+            </div>
+          ))}
+
+          {highlights.length > 0 && (
+            <div>
+              <h2 className="mb-4 text-2xl font-bold">Highlights</h2>
+              <ul className="space-y-3">
+                {highlights.map((item) => (
+                  <li key={item} className="flex gap-3">
+                    <Check
+                      aria-hidden="true"
+                      size={22}
+                      className="mt-0.5 shrink-0 text-link"
+                    />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+
+        <aside className="self-start rounded-xl border border-border bg-surface p-6 lg:col-span-2">
+          <h2 className="mb-4 text-sm font-bold uppercase tracking-widest text-link">
+            Built with
+          </h2>
+          <TechList tech={project.tech} />
+        </aside>
+      </div>
+
+      <div className="mx-auto mt-14 flex max-w-5xl flex-wrap justify-center gap-3 border-t border-border pt-10">
+        <ProjectActions project={project} />
+      </div>
+
+      {projects.length > 1 && (
+        <nav aria-label="Next project" className="mx-auto mt-16 max-w-5xl">
+          <Link
+            to={`/projects/${next.slug}`}
+            className="group flex items-center justify-between gap-6 rounded-xl border border-border bg-surface p-6 transition duration-300 hover:-translate-y-1 hover:border-brand hover:shadow-lg motion-reduce:hover:translate-y-0 sm:p-8"
+          >
+            <span>
+              <span className="block text-sm font-bold uppercase tracking-widest text-muted">
+                Next project
+              </span>
+              <span className="mt-1 block text-2xl font-bold group-hover:text-link">
+                {next.title}
+              </span>
+              <span className="mt-1 block text-muted">{next.tagline}</span>
+            </span>
+            <ArrowRight
+              aria-hidden="true"
+              size={28}
+              className="shrink-0 text-link"
+            />
+          </Link>
+        </nav>
+      )}
+
+      <section
+        aria-labelledby="cta-title"
+        className="mx-auto mt-16 max-w-3xl rounded-2xl bg-brand px-6 py-12 text-center text-white"
+      >
+        <h2 id="cta-title" className="text-3xl font-bold">
+          Want something similar?
+        </h2>
+        <p className="mx-auto mt-3 max-w-xl text-white/85">
+          Tell me about your idea and I&rsquo;ll get back to you soon.
+        </p>
+        <Button
+          to={{ pathname: "/", hash: "#contact" }}
+          variant="inverse"
+          className="mt-8"
+        >
+          Let&rsquo;s talk
+        </Button>
+      </section>
+    </article>
+  );
+}

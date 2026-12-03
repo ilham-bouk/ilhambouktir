@@ -1,0 +1,26 @@
+[
+  {
+    "id": 3,
+    "title": "The HTML Dialog Element: Your Native Solution for Accessible Modals and Popups",
+    "description": "Explore the native HTML dialog element, focusing on built-in accessibility features, easy implementation, and creative styling for modern web applications.",
+    "url": "https://dev.to/ilham-bouktir/the-html-dialog-element-your-native-solution-for-accessible-modals-and-popups-308p",
+    "image": "/blogs/article3.png",
+    "imageAlt": "The HTML Dialog Element"
+  },
+  {
+    "id": 2,
+    "title": "The 10 Essential VS Code Extensions Frontend Devs Need in 2025",
+    "description": "A curated list of 10 essential VS Code extensions to supercharge your frontend workflow, improve code quality, and boost productivity.",
+    "url": "https://dev.to/ilham-bouktir/the-10-essential-vs-code-extensions-frontend-devs-need-in-2025-5h83",
+    "image": "/blogs/article2.png",
+    "imageAlt": "The 10 Essential VS Code Extensions Frontend Devs Need in 2025"
+  },
+  {
+    "id": 1,
+    "title": "Understanding HTML Meta Tags: A Complete Guide",
+    "description": "An essential guide to HTML meta tags, covering their impact on SEO, social media sharing, responsive design, and website performance.",
+    "url": "https://dev.to/ilham-bouktir/understanding-html-meta-tags-a-complete-guide-14lo",
+    "image": "/blogs/article1.png",
+    "imageAlt": "Understanding HTML Meta Tags"
+  }
+]

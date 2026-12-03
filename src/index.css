@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Source Sans 3 Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand: #121bcd;
+  --color-brand-dark: #070d85;
+  --color-brand-soft: #8191c5;
+  --color-brand-light: #9db0ff;
+
+  --animate-aurora: aurora 12s ease-in-out infinite;
+
+  @keyframes aurora {
+    0%,
+    100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 300% 50%;
+    }
+  }
+}
+
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #fafafa;
+  --surface-2: #f0f0f0;
+  --text: #1a1a1a;
+  --muted: #555555;
+  --border: #e3e3e3;
+  --link: #121bcd;
+  --aurora: linear-gradient(140deg, #070d85, #3b5bdb, #0057e7, #070d85);
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #1c2526;
+  --surface: #2a2f30;
+  --surface-2: #343b3c;
+  --text: #ececec;
+  --muted: #aab1b2;
+  --border: #3d4546;
+  --link: #9db0ff;
+  --aurora: linear-gradient(140deg, #9db0ff, #7ca2fb, #6aa3ff, #9db0ff);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-link: var(--link);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-bg font-sans text-text antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+  }
+  :focus-visible {
+    outline: 3px solid var(--link);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility container-x {
+  margin-inline: auto;
+  width: min(90%, 75rem);
+}
+
+@utility text-aurora {
+  background-image: var(--aurora);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+main[tabindex="-1"]:focus,
+section[tabindex="-1"]:focus {
+  outline: none;
+}
+
+footer :focus-visible {
+  outline-color: #fff;
+}
