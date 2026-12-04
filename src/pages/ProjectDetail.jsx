@@ -5,6 +5,7 @@ import { site } from "../data/site.js";
 import { socialIcons } from "../lib/icons.js";
 import { getBadge, projects } from "../lib/projects.js";
 import Seo from "../components/Seo.jsx";
+import BrowserFrame from '../components/ui/BrowserFrame.jsx'
 import Button from "../components/ui/Button.jsx";
 import TechList from "../components/projects/TechList.jsx";
 import ProjectActions from "../components/projects/ProjectActions.jsx";
@@ -107,115 +108,111 @@ export default function ProjectDetail() {
   ].filter((s) => s.text);
 
   return (
-    <article>
+    <article className="container-x py-12 md:py-16">
       <Seo
         title={`${project.title}: ${project.category}`}
         description={truncate(metaText)}
         image={project.image}
       />
 
-      <img
-        src={project.image}
-        alt={project.imageAlt}
-        width={1440}
-        height={900}
-        fetchPriority="high"
-        decoding="async"
-        className="block aspect-16/10 max-h-[80svh] w-full border-b border-border bg-surface-2 object-cover object-top"
-      />
+      <Link
+        to={{ pathname: "/", hash: "#projects" }}
+        className="inline-flex items-center gap-1.5 font-semibold text-link underline-offset-4 hover:underline"
+      >
+        <ArrowLeft aria-hidden="true" size={18} />
+        All projects
+      </Link>
 
-      <div className="container-x py-12 md:py-16">
-        <Link
-          to={{ pathname: "/", hash: "#projects" }}
-          className="inline-flex items-center gap-1.5 font-semibold text-link underline-offset-4 hover:underline"
-        >
-          <ArrowLeft aria-hidden="true" size={18} />
-          All projects
-        </Link>
-
-        <header className="mx-auto mt-8 max-w-3xl text-center">
-          <div className="mb-3 flex flex-wrap items-center justify-center gap-3">
-            <p className="text-sm font-bold uppercase tracking-widest text-link">
-              {project.category}
-            </p>
-            {badge && (
-              <span className="rounded-full bg-brand/10 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wide text-link">
-                {badge}
-              </span>
-            )}
-          </div>
-          <h1
-            ref={headingRef}
-            tabIndex={-1}
-            className="text-4xl font-extrabold tracking-tight focus:outline-none sm:text-5xl"
-          >
-            {project.title}
-          </h1>
-          <p className="mt-5 text-xl text-muted">{project.tagline}</p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <ProjectActions project={project} />
-          </div>
-        </header>
-
-        <div className="mx-auto mt-16 grid max-w-5xl gap-12 lg:grid-cols-5 lg:gap-16">
-          <div className="space-y-10 lg:col-span-3">
-            {project.description && (
-              <div>
-                <h2 className="mb-4 text-2xl font-bold">About this project</h2>
-                <p className="text-lg">{project.description}</p>
-              </div>
-            )}
-
-            {story.map(({ title, text }) => (
-              <div key={title}>
-                <h2 className="mb-4 text-2xl font-bold">{title}</h2>
-                <p className="text-lg">{text}</p>
-              </div>
-            ))}
-
-            {highlights.length > 0 && (
-              <div>
-                <h2 className="mb-4 text-2xl font-bold">Highlights</h2>
-                <ul className="space-y-3">
-                  {highlights.map((item) => (
-                    <li key={item} className="flex gap-3">
-                      <Check
-                        aria-hidden="true"
-                        size={22}
-                        className="mt-0.5 shrink-0 text-link"
-                      />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </div>
-
-          <aside className="self-start rounded-xl border border-border bg-surface p-6 lg:col-span-2">
-            <h2 className="mb-4 text-sm font-bold uppercase tracking-widest text-link">
-              Built with
-            </h2>
-            <TechList tech={project.tech} />
-          </aside>
+      <header className="mx-auto mt-8 max-w-3xl text-center">
+        <div className="mb-3 flex flex-wrap items-center justify-center gap-3">
+          <p className="text-sm font-bold uppercase tracking-widest text-link">
+            {project.category}
+          </p>
+          {badge && (
+            <span className="rounded-full bg-brand/10 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wide text-link">
+              {badge}
+            </span>
+          )}
         </div>
-
-        <div className="mx-auto mt-14 flex max-w-5xl flex-wrap justify-center gap-3 border-t border-border pt-10">
+        <h1
+          ref={headingRef}
+          tabIndex={-1}
+          className="text-4xl font-extrabold tracking-tight focus:outline-none sm:text-5xl"
+        >
+          {project.title}
+        </h1>
+        <p className="mt-5 text-xl text-muted">{project.tagline}</p>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
           <ProjectActions project={project} />
         </div>
+      </header>
 
-        <nav aria-label="Project navigation" className="mx-auto mt-16 max-w-5xl">
-          <div className="grid gap-4 md:grid-cols-2">
-            {prev && <ProjectNavLink project={prev} direction="prev" />}
-            <div className="md:col-start-2">
-              {next ? (
-                <ProjectNavLink project={next} direction="next" />
-              ) : (
-                <MoreOnGithub />
-              )}
+      <BrowserFrame
+        src={project.image}
+        alt={project.imageAlt}
+        priority
+        className="mx-auto mt-12 max-w-5xl"
+      />
+
+      <div className="mx-auto mt-16 grid max-w-5xl gap-12 lg:grid-cols-5 lg:gap-16">
+        <div className="space-y-10 lg:col-span-3">
+          {project.description && (
+            <div>
+              <h2 className="mb-4 text-2xl font-bold">About this project</h2>
+              <p className="text-lg">{project.description}</p>
             </div>
+          )}
+
+          {story.map(({ title, text }) => (
+            <div key={title}>
+              <h2 className="mb-4 text-2xl font-bold">{title}</h2>
+              <p className="text-lg">{text}</p>
+            </div>
+          ))}
+
+          {highlights.length > 0 && (
+            <div>
+              <h2 className="mb-4 text-2xl font-bold">Highlights</h2>
+              <ul className="space-y-3">
+                {highlights.map((item) => (
+                  <li key={item} className="flex gap-3">
+                    <Check
+                      aria-hidden="true"
+                      size={22}
+                      className="mt-0.5 shrink-0 text-link"
+                    />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+
+        <aside className="self-start rounded-xl border border-border bg-surface p-6 lg:col-span-2">
+          <h2 className="mb-4 text-sm font-bold uppercase tracking-widest text-link">
+            Built with
+          </h2>
+          <TechList tech={project.tech} />
+        </aside>
+      </div>
+
+      <div className="mx-auto mt-14 flex max-w-5xl flex-wrap justify-center gap-3 border-t border-border pt-10">
+        <ProjectActions project={project} />
+      </div>
+
+      <nav aria-label="Project navigation" className="mx-auto mt-16 max-w-5xl">
+        <div className="grid gap-4 md:grid-cols-2">
+          {prev && <ProjectNavLink project={prev} direction="prev" />}
+          <div className="md:col-start-2">
+            {next ? (
+              <ProjectNavLink project={next} direction="next" />
+            ) : (
+              <MoreOnGithub />
+            )}
           </div>
-        </nav>
+        </div>
+      </nav>
 
       {/* Full-bleed CTA */}
       <section
@@ -236,7 +233,6 @@ export default function ProjectDetail() {
           Let&rsquo;s talk
         </Button>
       </section>
-    </div>
 
     </article>
   );
