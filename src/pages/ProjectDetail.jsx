@@ -5,8 +5,8 @@ import { site } from "../data/site.js";
 import { socialIcons } from "../lib/icons.js";
 import { getBadge, projects } from "../lib/projects.js";
 import Seo from "../components/Seo.jsx";
-import BrowserFrame from '../components/ui/BrowserFrame.jsx'
 import Button from "../components/ui/Button.jsx";
+import ProjectGallery from "../components/projects/ProjectGallery.jsx";
 import TechList from "../components/projects/TechList.jsx";
 import ProjectActions from "../components/projects/ProjectActions.jsx";
 import NotFound from "./NotFound.jsx";
@@ -92,6 +92,7 @@ export default function ProjectDetail() {
 
   if (!project) return <NotFound />;
 
+  // No wrap-around: the first project has no previous, the last has no next
   const prev = projects[index - 1] ?? null;
   const next = projects[index + 1] ?? null;
 
@@ -147,54 +148,51 @@ export default function ProjectDetail() {
         </div>
       </header>
 
-      <BrowserFrame
-        src={project.image}
-        alt={project.imageAlt}
-        priority
+      {/* key resets the slider to the cover when moving between projects */}
+      <ProjectGallery
+        key={project.slug}
+        project={project}
         className="mx-auto mt-12 max-w-5xl"
       />
 
-      <div className="mx-auto mt-16 grid max-w-5xl gap-12 lg:grid-cols-5 lg:gap-16">
-        <div className="space-y-10 lg:col-span-3">
-          {project.description && (
-            <div>
-              <h2 className="mb-4 text-2xl font-bold">About this project</h2>
-              <p className="text-lg">{project.description}</p>
-            </div>
-          )}
-
-          {story.map(({ title, text }) => (
-            <div key={title}>
-              <h2 className="mb-4 text-2xl font-bold">{title}</h2>
-              <p className="text-lg">{text}</p>
-            </div>
-          ))}
-
-          {highlights.length > 0 && (
-            <div>
-              <h2 className="mb-4 text-2xl font-bold">Highlights</h2>
-              <ul className="space-y-3">
-                {highlights.map((item) => (
-                  <li key={item} className="flex gap-3">
-                    <Check
-                      aria-hidden="true"
-                      size={22}
-                      className="mt-0.5 shrink-0 text-link"
-                    />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
+      {/* Single column: Built with, About, story, Highlights */}
+      <div className="mx-auto mt-16 max-w-3xl space-y-10">
+        <div>
+          <h2 className="mb-4 text-2xl font-bold">Built with</h2>
+          <TechList tech={project.tech} />
         </div>
 
-        <aside className="self-start rounded-xl border border-border bg-surface p-6 lg:col-span-2">
-          <h2 className="mb-4 text-sm font-bold uppercase tracking-widest text-link">
-            Built with
-          </h2>
-          <TechList tech={project.tech} />
-        </aside>
+        {project.description && (
+          <div>
+            <h2 className="mb-4 text-2xl font-bold">About this project</h2>
+            <p className="text-lg">{project.description}</p>
+          </div>
+        )}
+
+        {story.map(({ title, text }) => (
+          <div key={title}>
+            <h2 className="mb-4 text-2xl font-bold">{title}</h2>
+            <p className="text-lg">{text}</p>
+          </div>
+        ))}
+
+        {highlights.length > 0 && (
+          <div>
+            <h2 className="mb-4 text-2xl font-bold">Highlights</h2>
+            <ul className="space-y-3">
+              {highlights.map((item) => (
+                <li key={item} className="flex gap-3">
+                  <Check
+                    aria-hidden="true"
+                    size={22}
+                    className="mt-0.5 shrink-0 text-link"
+                  />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
 
       <div className="mx-auto mt-14 flex max-w-5xl flex-wrap justify-center gap-3 border-t border-border pt-10">
@@ -214,7 +212,6 @@ export default function ProjectDetail() {
         </div>
       </nav>
 
-      {/* Full-bleed CTA */}
       <section
         aria-labelledby="cta-title"
         className="mx-auto mt-16 max-w-3xl rounded-2xl bg-brand px-6 py-12 text-center text-white"
@@ -233,7 +230,6 @@ export default function ProjectDetail() {
           Let&rsquo;s talk
         </Button>
       </section>
-
     </article>
   );
 }

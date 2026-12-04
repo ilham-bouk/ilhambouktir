@@ -41,6 +41,11 @@
     "result": "A complete 44-page store with member and guest checkout, ready for a real backend to be plugged in.",
     "image": "/projects/heim.png",
     "imageAlt": "Preview of the Heim furniture e-commerce template",
+    "screenshots": [
+      { "src": "/projects/heim-shop.png", "alt": "Heim product listing page with filters" },
+      { "src": "/projects/heim-checkout-shipping.png", "alt": "Heim checkout page" },
+      { "src": "/projects/heim-admin-dashboard.png", "alt": "Heim admin dashboard" }
+    ],
     "tech": ["React", "Vite", "Tailwind CSS", "React Router", "Lucide"],
     "liveUrl": "https://heim-store.netlify.app/",
     "repoUrl": null,
@@ -62,6 +67,9 @@
     ],
     "image": "/projects/truecuisine.png",
     "imageAlt": "Preview of the TrueCuisine restaurant website",
+    "screenshots": [
+      { "src": "/projects/truecuisine-screenshot.png", "alt": "TrueCuisine Landing page screenshot" }
+    ],
     "tech": ["React", "Vite", "Tailwind CSS", "Lucide"],
     "liveUrl": "https://ilham-bouk.github.io/TrueCuisine/",
     "repoUrl": "https://github.com/ilham-bouk/TrueCuisine",
