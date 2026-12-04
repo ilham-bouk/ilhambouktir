@@ -5,7 +5,6 @@ export const site = {
   email: "ilhambouktir.dev@gmail.com",
   available: true,
   availableText: "Available for freelance work",
-  replyTime: "I usually reply within 24 hours.",
 
   hero: {
     title: "Building fast, accessible React websites for small businesses and startups, with clean code and no barriers for your visitors.",

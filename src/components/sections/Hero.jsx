@@ -27,7 +27,7 @@ export default function Hero() {
         )}
 
         <h1 id="hero-title" className="flex max-w-5xl flex-col items-center">
-          <span className="text-4xl font-extrabold uppercase leading-tight tracking-wide sm:text-5xl lg:text-7xl">
+          <span className="text-4xl font-extrabold uppercase leading-tight tracking-wide sm:text-6xl lg:text-7xl">
             Hi, I&rsquo;m{" "}
             <span className="text-aurora animate-aurora">{site.name}</span>
             <span className="sr-only">.</span>
@@ -48,7 +48,7 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className="absolute left-5 top-1/2 hidden -translate-y-1/2 xl:block">
+      <div className="absolute left-5 top-1/2 hidden -translate-y-1/2 md:block">
         <SocialLinks
           className="flex-col"
           linkClassName="text-muted hover:text-link"

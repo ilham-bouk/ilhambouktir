@@ -36,7 +36,9 @@ export default function useTheme() {
     setDark(next);
     try {
       localStorage.setItem("theme", next ? "dark" : "light");
-    } catch {}
+    } catch {
+      /* ignore */
+    }
   };
 
   return { dark, toggle };

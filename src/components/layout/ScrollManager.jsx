@@ -10,7 +10,9 @@ export default function ScrollManager() {
       let id = location.hash.slice(1);
       try {
         id = decodeURIComponent(id);
-      } catch {}
+      } catch {
+        /* ignore */
+      }
 
       const el = document.getElementById(id);
       if (el) {

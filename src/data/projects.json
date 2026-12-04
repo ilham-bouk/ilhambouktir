@@ -1,7 +1,7 @@
 [
   {
     "id": 1,
-    "order": 1,
+    "order": 2,
     "slug": "my-portfolio",
     "title": "My Portfolio",
     "category": "Personal Website",
@@ -23,7 +23,7 @@
   },
   {
     "id": 2,
-    "order": 2,
+    "order": 1,
     "slug": "heim",
     "title": "Heim",
     "category": "E-commerce Template",

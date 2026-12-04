@@ -11,7 +11,7 @@ const sizes = {
 const variants = {
   primary: "bg-brand text-white hover:bg-brand-dark",
   secondary: "border border-border bg-surface text-text hover:border-brand hover:text-link",
-  inverse: "bg-white text-brand hover:bg-white/90",
+  inverse: "bg-white text-brand hover:bg-white/90 focus-visible:outline-white",
 };
 
 export default function Button({
