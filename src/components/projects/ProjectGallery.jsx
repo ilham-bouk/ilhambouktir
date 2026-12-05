@@ -90,12 +90,14 @@ export default function ProjectGallery({ project, className = "" }) {
                 <img
                   src={slide.src}
                   alt={slide.alt}
-                  width={1440}
-                  height={900}
+                  width={1920}
+                  height={1080}
                   loading={i === 0 ? "eager" : "lazy"}
                   fetchPriority={i === 0 ? "high" : undefined}
                   decoding="async"
-                  className="aspect-16/10 w-full object-cover object-top"
+                  className={`aspect-video w-full bg-surface-2 ${
+                    i === 0 ? "object-cover object-top" : "object-contain"
+                  }`}
                 />
               </div>
             ))}

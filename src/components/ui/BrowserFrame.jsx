@@ -1,8 +1,8 @@
 export default function BrowserFrame({
   src,
   alt,
-  width = 1440,
-  height = 900,
+  width = 1920,
+  height = 1080,
   priority = false,
   className = "",
 }) {
@@ -26,7 +26,7 @@ export default function BrowserFrame({
         loading={priority ? "eager" : "lazy"}
         fetchPriority={priority ? "high" : undefined}
         decoding="async"
-        className="aspect-16/10 w-full object-cover object-top"
+        className="aspect-video w-full object-cover object-top"
       />
     </div>
   );

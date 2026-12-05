@@ -91,6 +91,9 @@
     ],
     "image": "/projects/cotime.png",
     "imageAlt": "Preview of the CoTime coffee shop website",
+    "screenshots": [
+      { "src": "/projects/cotime-screenshot.png", "alt": "CoTime Landing page screenshot" }
+    ],
     "tech": ["React", "Vite", "Tailwind CSS", "AOS", "Lucide"],
     "liveUrl": "https://ilham-bouk.github.io/cotime/",
     "repoUrl": "https://github.com/ilham-bouk/cotime",
