@@ -12,7 +12,7 @@ export const site = {
 
   socials: [
     { id: "github", label: "GitHub", url: "https://github.com/ilham-bouk" },
-    { id: "linkedin", label: "LinkedIn", url: "https://www.linkedin.com/in/ilham-bouktir-0b266b31b" },
+    { id: "linkedin", label: "LinkedIn", url: "https://www.linkedin.com/in/ilham-bouktir" },
     { id: "dev", label: "DEV", url: "https://dev.to/ilham-bouktir" },
     { id: "codepen", label: "CodePen", url: "https://codepen.io/Ilham-bouk" },
     { id: "x", label: "X", url: "https://x.com/ilham_bouk" },

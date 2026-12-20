@@ -99,5 +99,7 @@ The site is deployed on [Vercel](https://vercel.com/). The `vercel.json` rewrite
 
 - Email: [ilhambouktir.dev@gmail.com](mailto:ilhambouktir.dev@gmail.com)
 - GitHub: [ilham-bouk](https://github.com/ilham-bouk)
-- LinkedIn: [Ilham Bouktir](https://www.linkedin.com/in/ilham-bouktir-0b266b31b)
+- LinkedIn: [Ilham Bouktir](https://www.linkedin.com/in/ilham-bouktir)
 - DEV: [ilham-bouktir](https://dev.to/ilham-bouktir)
+- CodePen: [ilham-bouk](https://codepen.io/ilham-bouk)
+- X: [ilham_bouk](https://x.com/ilham_bouk)

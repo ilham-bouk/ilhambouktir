@@ -13,9 +13,16 @@
       "Data-driven sections: update content without touching components",
       "Accessibility and performance checked with Lighthouse"
     ],
-    "image": "/projects/my-portfolio.png",
+    "challenge": "My first portfolio was plain HTML, CSS and JavaScript, so every new project or skill meant editing markup by hand. I wanted a site that is quick to update and that meets the same accessibility standard I apply to client work.",
+    "solution": "I rebuilt it with React 19, Tailwind CSS v4 and React Router v7. Projects, blog posts, skills and site copy live in data files that the components render. Accessibility is part of every component: a skip link, focus management on route and hash changes, live regions for form feedback, visible focus styles and reduced-motion support.",
+    "result": "Adding a project now takes one entry in a data file. The site remembers the visitor's light or dark choice and applies it before the first paint, and the contact form shows clear loading, success and error states.",
+    "image": "/og-preview.png",
     "imageAlt": "Preview of Ilham Bouktir's portfolio website",
-    "tech": ["React", "Vite", "Tailwind CSS", "React Router", "Lucide"],
+    "screenshots": [
+      { "src": "/projects/homepage.webp", "alt": "My portfolio homepage" },
+      { "src": "/projects/project-heim-dark.webp", "alt": "My portfolio Heim study case in dark mode" }
+    ],
+    "tech": ["React", "Vite", "Tailwind CSS", "React Router", "Lucide", "React Icons"],
     "liveUrl": null,
     "repoUrl": "https://github.com/ilham-bouk/ilhambouktir",
     "buyUrl": null,
@@ -36,15 +43,18 @@
       "Clean component structure that is easy to customize",
       "Available now on Gumroad"
     ],
-    "challenge": "Build a full store without UI or state-management libraries, so every line stays understandable.",
-    "solution": "I designed the pages, checkout and admin dashboard from scratch with React 19, Tailwind CSS v4 and React Router v7.",
-    "result": "A complete 44-page store with member and guest checkout, ready for a real backend to be plugged in.",
-    "image": "/projects/heim.png",
+    "challenge": "Build a complete furniture store that a freelancer or small brand can really start from, without UI or state-management libraries, so every line stays understandable and nothing hides behind a dependency.",
+    "solution": "I designed the pages, checkout and admin dashboard from scratch with React 19, Tailwind CSS v4 and React Router v7, using only Lucide for icons. State lives in small Context providers on top of pure service functions, and every change is asynchronous, so a real API can replace the mock data without rewriting the UI. The README maps each of these backend connection points.",
+    "result": "A complete 44-page store: a shop with shareable filters, member and guest checkout, customer accounts and a working admin area with a dashboard built without a chart library. It is documented, keyboard accessible and available as a template on Gumroad.",
+    "image": "/projects/heim.webp",
     "imageAlt": "Preview of the Heim furniture e-commerce template",
     "screenshots": [
-      { "src": "/projects/heim-shop.png", "alt": "Heim product listing page with filters" },
-      { "src": "/projects/heim-checkout-shipping.png", "alt": "Heim checkout page" },
-      { "src": "/projects/heim-admin-dashboard.png", "alt": "Heim admin dashboard" }
+      { "src": "/projects/heim-shop.webp", "alt": "Heim product listing page with filters" },
+      { "src": "/projects/heim-product-detail.webp", "alt": "Heim product page with price, details and related products" },
+      { "src": "/projects/heim-cart.webp", "alt": "Heim cart with a promo code applied and free shipping progress" },
+      { "src": "/projects/heim-checkout-shipping.webp", "alt": "Heim checkout page" },
+      { "src": "/projects/heim-admin-dashboard.webp", "alt": "Heim admin dashboard" },
+      { "src": "/projects/heim-admin-order-detail.webp", "alt": "Heim admin order page with status history" }
     ],
     "tech": ["React", "Vite", "Tailwind CSS", "React Router", "Lucide"],
     "liveUrl": "https://heim-store.netlify.app/",
@@ -65,10 +75,13 @@
       "Fully responsive with a mobile menu",
       "Newsletter signup and opening hours"
     ],
-    "image": "/projects/truecuisine.png",
+    "challenge": "Restaurant visitors decide fast. The site had to make them hungry within seconds and let them find a dish without scrolling through one long menu.",
+    "solution": "I built a single-page site with React and Tailwind CSS v4. A full-screen hero opens the page, the menu filters instantly across 9 categories from one data array, and a mosaic gallery built with CSS Grid fills the page with photos without extra JavaScript. The navbar starts transparent and turns into a blurred bar once the visitor scrolls.",
+    "result": "A responsive one-page restaurant site with a filterable menu, a gallery with hover captions, a features section and opening hours, live on GitHub Pages.",
+    "image": "/projects/truecuisine.webp",
     "imageAlt": "Preview of the TrueCuisine restaurant website",
     "screenshots": [
-      { "src": "/projects/truecuisine-screenshot.png", "alt": "TrueCuisine Landing page screenshot" }
+      { "src": "/projects/truecuisine-screenshot.webp", "alt": "TrueCuisine Landing page" }
     ],
     "tech": ["React", "Vite", "Tailwind CSS", "Lucide"],
     "liveUrl": "https://ilham-bouk.github.io/TrueCuisine/",
@@ -89,10 +102,13 @@
       "Interactive testimonials slider",
       "Contact section with address, hours and a directions button"
     ],
-    "image": "/projects/cotime.png",
+    "challenge": "A coffee shop site should feel warm and tell the brand's story, without the animation making the page feel crowded.",
+    "solution": "I used AOS with staggered delays so each section reveals in order, kept the content in small data arrays rendered with map, and laid out the popular categories as a grid that rearranges itself across screen sizes. A testimonials slider and a contact card with hours and a directions button finish the page.",
+    "result": "A responsive one-page concept site with six sections: hero, a 12-product priced menu, popular categories, the brand story, testimonials and visit details, live on GitHub Pages.",
+    "image": "/projects/cotime.webp",
     "imageAlt": "Preview of the CoTime coffee shop website",
     "screenshots": [
-      { "src": "/projects/cotime-screenshot.png", "alt": "CoTime Landing page screenshot" }
+      { "src": "/projects/cotime-screenshot.webp", "alt": "CoTime Landing page" }
     ],
     "tech": ["React", "Vite", "Tailwind CSS", "AOS", "Lucide"],
     "liveUrl": "https://ilham-bouk.github.io/cotime/",
