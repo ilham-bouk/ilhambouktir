@@ -9,7 +9,7 @@ export default function Projects() {
   return (
     <Section
       id="projects"
-      title="Latest projects"
+      title="Featured projects"
       intro={
         <>
           Real builds, from a coffee shop to a full furniture store. You can

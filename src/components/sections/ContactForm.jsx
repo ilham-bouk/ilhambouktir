@@ -9,6 +9,8 @@ const KEY = import.meta.env.VITE_WEB3FORMS_KEY;
 const fieldClass =
   "mt-2 block w-full rounded-md border border-border bg-surface-2 px-3 py-2.5 text-text transition hover:border-brand";
 
+const projectTypes = [...site.services.map((s) => s.title), "Something else"];
+
 export default function ContactForm() {
   const [status, setStatus] = useState("idle"); // idle | sending | success | error
   const [message, setMessage] = useState("");
@@ -46,6 +48,7 @@ export default function ContactForm() {
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           ...data,
+          project_type: data.project_type || "Not specified",
           access_key: KEY,
           subject: `New message from ${data.name} (portfolio)`,
           from_name: "Portfolio contact form",
@@ -94,7 +97,7 @@ export default function ContactForm() {
         className="hidden"
       />
 
-      <p className="mb-5 text-sm text-muted">All fields are required.</p>
+      <p className="mb-5 text-sm text-muted">Name, email and message are required.</p>
 
       <div className="space-y-5">
         <label className="block font-semibold">
@@ -119,6 +122,18 @@ export default function ContactForm() {
             autoComplete="email"
             className={fieldClass}
           />
+        </label>
+
+        <label className="block font-semibold">
+          Project type (optional)
+          <select name="project_type" defaultValue="" className={fieldClass}>
+            <option value="">Choose one</option>
+            {projectTypes.map((type) => (
+              <option key={type} value={type}>
+                {type}
+              </option>
+            ))}
+          </select>
         </label>
 
         <label className="block font-semibold">
