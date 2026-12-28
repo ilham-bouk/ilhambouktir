@@ -11,10 +11,9 @@ export default function Contact() {
       pattern
       intro={
         <>
-          Have a project in mind, or a frontend role to fill? Send me a message and I'll get back to you or you can email me directly on{" "}
-          <a href={`mailto:${site.email}`}>
-            my email
-          </a>
+          Have a project in mind, or a frontend role to fill? Send me a
+          message and I&rsquo;ll get back to you, or email me directly at{" "}
+          <a href={`mailto:${site.email}`}>{site.email}</a>.
         </>
       }
     >

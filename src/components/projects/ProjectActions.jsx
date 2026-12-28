@@ -2,7 +2,11 @@ import { ExternalLink, ShoppingBag } from "lucide-react";
 import { socialIcons } from "../../lib/icons.js";
 import Button from "../ui/Button.jsx";
 
-export default function ProjectActions({ project, size = "md" }) {
+export default function ProjectActions({
+  project,
+  size = "md",
+  hasPrimary = true,
+}) {
   const GitHub = socialIcons.github;
 
   const actions = [
@@ -19,7 +23,7 @@ export default function ProjectActions({ project, size = "md" }) {
           href={href}
           target="_blank"
           size={size}
-          variant={i === 0 ? "primary" : "secondary"}
+          variant={hasPrimary && i === 0 ? "primary" : "secondary"}
           className="relative z-10"
         >
           <Icon aria-hidden="true" size={18} />

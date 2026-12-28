@@ -1,4 +1,5 @@
-import { ArrowDown } from "lucide-react";
+import { Link } from "react-router";
+import { ArrowDown, ArrowRight } from "lucide-react";
 import { site } from "../../data/site.js";
 import Button from "../ui/Button.jsx";
 import SocialLinks from "../ui/SocialLinks.jsx";
@@ -17,13 +18,18 @@ export default function Hero() {
 
       <div className="container-x flex min-h-[calc(100svh-4rem)] flex-col items-center justify-center py-20 text-center">
         {site.available && (
-          <p className="mb-8 inline-flex items-center gap-2.5 rounded-full border border-border bg-bg/80 px-4 py-1.5 text-sm font-semibold">
-            <span className="relative flex size-2.5">
+          <Link
+            to="#contact"
+            className="mb-8 inline-flex items-center gap-2.5 rounded-full border border-border bg-bg/80 px-4 py-1.5 text-sm font-semibold transition hover:border-brand hover:text-link"
+          >
+            <span aria-hidden="true" className="relative flex size-2.5">
               <span className="absolute inline-flex size-full rounded-full bg-green-500 opacity-75 motion-safe:animate-ping" />
               <span className="relative inline-flex size-2.5 rounded-full bg-green-500" />
             </span>
             {site.availableText}
-          </p>
+            <span className="sr-only">, get in touch</span>
+            <ArrowRight aria-hidden="true" size={16} />
+          </Link>
         )}
 
         <h1 id="hero-title" className="flex max-w-5xl flex-col items-center">
