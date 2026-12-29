@@ -7,7 +7,7 @@ export const site = {
   availableText: "Available for freelance work",
 
   hero: {
-    title: "Building fast, accessible React websites for small businesses and startups, with clean code and no barriers for your visitors.",
+    title: "Frontend developer building fast, accessible React websites for small businesses and startups, with clean code that's easy to maintain.",
   },
 
   socials: [
@@ -21,11 +21,11 @@ export const site = {
   about: {
     paragraphs: [
       "Most websites look great in a screenshot. Then you press Tab and the focus vanishes, or the page takes forever to load, or the code is so tangled that nobody dares touch it. That gap is exactly what I like to close.",
-      "I'm Ilham, a frontend developer who builds interfaces that look good, work for everyone, and stay easy for the next developer to pick up. Accessibility is the part I never compromise on: keyboard navigation, clear focus, ARIA live regions and readable contrast from the very first component, not as a fix at the end.",
-      "What keeps me going is the small stuff done properly: a layout that holds up on a small phone, a README that answers your question before you ask it, and the knowledge that someone could use my work without a single barrier.",
+      "I'm Ilham, a frontend developer who builds interfaces that look good, work for everyone, and stay easy for the next developer to pick up. Accessibility is the part I never compromise on: keyboard navigation, clear focus, screen reader support and readable contrast from the very first component, not as a fix at the end.",
+      "What keeps me going is the small stuff done properly: a layout that holds up on a small phone, a README that answers your question before you ask it, and knowing that anyone can use what I built.",
     ],
     featured: {
-      title: "Heim: my proof of concept",
+      title: "Heim: a complete store, built from scratch",
       text: "A complete furniture store, not a demo: 44 pages, member and guest checkout, customer accounts and a working admin dashboard, built with no UI or state-management libraries.",
       slug: "heim",
     },

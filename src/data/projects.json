@@ -20,7 +20,8 @@
     "imageAlt": "Preview of Ilham Bouktir's portfolio website",
     "screenshots": [
       { "src": "/projects/homepage.webp", "alt": "My portfolio homepage" },
-      { "src": "/projects/project-heim-dark.webp", "alt": "My portfolio Heim study case in dark mode" }
+      { "src": "/projects/project-heim-dark.webp", "alt": "My portfolio Heim study case in dark mode" },
+      { "src": "/projects/project-myportfolio.webp", "alt": "My portfolio study case" }
     ],
     "tech": ["React", "Vite", "Tailwind CSS", "React Router", "Lucide", "React Icons"],
     "liveUrl": null,

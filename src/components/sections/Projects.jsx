@@ -12,8 +12,8 @@ export default function Projects() {
       title="Featured projects"
       intro={
         <>
-          Real builds, from a coffee shop to a full furniture store. You can
-          find all my code on{" "}
+          From a coffee shop website to a full furniture store. More of my
+          code is on{" "}
           <a href={github} target="_blank" rel="noopener noreferrer">
             GitHub<span className="sr-only"> (opens in a new tab)</span>
           </a>

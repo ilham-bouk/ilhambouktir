@@ -8,7 +8,7 @@ export default function Services() {
     <Section
       id="services"
       title="What I can build for you"
-      intro="Clear scope, clean code and documentation you can hand to the next developer."
+      intro="Clear scope, clean code and documentation the next developer can actually use."
     >
       <ul className="grid gap-6 sm:grid-cols-2">
         {site.services.map(({ icon, title, text }) => {
